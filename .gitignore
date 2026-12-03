@@ -1,0 +1,43 @@
+# Terraform working directories
+.terraform/
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform plan files
+*.tfplan
+
+# Sensitive variable files
+terraform.tfvars
+**/terraform.tfvars
+
+# Private keys
+*.pem
+*.key
+
+# Crash logs
+crash.log
+crash.*.log 
+
+# Python virtual environment
+.venv/
+# Terraform variable files
+*.tfvars
+!*.tfvars.example
+
+
+# AWS credentials
+.aws/
+credentials
+config
+
+# Environment files
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
