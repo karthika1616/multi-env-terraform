@@ -68,9 +68,12 @@ multi-env-terraform/
 │   └── prod/
 │
 ├── modules/
+│   ├── compute/
 │   ├── network/
-│   ├── security/
-│   └── compute/
+│   └── security/
+│
+├── website/
+│   └── index.html
 │
 ├── .gitignore
 └── README.md
