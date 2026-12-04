@@ -18,21 +18,22 @@ flowchart TD
     C --> E
     D --> E
 
-    E --> F[AWS VPC]
-    F --> G[Public Subnet]
-    G --> H[Internet Gateway]
-    G --> I[Security Group]
-    I --> J[EC2 Instance]
-    J --> K[Nginx Web Server]
+    E --> F[Environment-specific AWS Infrastructure]
+    F --> G[VPC]
+    G --> H[Public Subnet]
+    H --> I[Internet Gateway]
+    H --> J[Security Group]
+    J --> K[EC2 Instance]
+    K --> L[Nginx Web Server]
 
-    F --> L[VPC Flow Logs]
-    L --> M[CloudWatch Logs]
-    M --> N[KMS Encryption]
+    G --> M[VPC Flow Logs]
+    M --> N[CloudWatch Logs]
+    N --> O[KMS Encryption]
 
-    A --> O[S3 Remote State]
-    O --> P[DynamoDB State Locking]
+    A --> P[S3 Remote State]
+    P --> Q[DynamoDB State Locking]
 
-    A --> Q[Checkov Security Scanning]
+    A --> R[Checkov Security Scanning]
 ```
 
 ## Technologies Used
@@ -81,12 +82,11 @@ multi-env-terraform/
 
 ## Deployment
 
-### Prerequisites
+### Navigate to the Development environment
 
-- AWS account
-- AWS CLI configured with appropriate permissions
-- Terraform installed
-- Python and Checkov installed
+```bash
+cd environments/dev
+```
 
 ### Initialize Terraform
 
@@ -120,6 +120,8 @@ terraform apply
 
 Review the Terraform plan before approving deployment.
 
+**Note:** Repeat the process from the appropriate directory for Staging or Production when required.
+
 ## Security Validation
 
 Run Checkov to scan Terraform configurations:
@@ -128,13 +130,14 @@ Run Checkov to scan Terraform configurations:
 checkov -d . --framework terraform
 ```
 
-The project includes documented exceptions for EC2 configuration checks where changing the configuration could require replacing the existing instance or affect its access.
+The project uses Checkov to identify security misconfigurations in Terraform code. Some findings, such as public EC2 access for the demo website and EC2 configuration checks that could trigger instance replacement, are intentional design decisions and should be reviewed before deployment.
 
 ## Web Dashboard
 
 The EC2 instance hosts a customized Nginx dashboard demonstrating a cloud infrastructure monitoring interface.
 
 **Note:** Dashboard metrics are illustrative sample data, not live AWS monitoring metrics.
+![NEXUS CLOUD Dashboard](website/nexus-cloud-dashboard.png)
 
 ## Future Improvements
 
@@ -161,3 +164,11 @@ The EC2 instance hosts a customized Nginx dashboard demonstrating a cloud infras
 Aspiring AWS Cloud / DevOps Engineer
 
 GitHub: [karthika1616](https://github.com/karthika1616)
+
+## Live Demo
+
+The NEXUS CLOUD dashboard is hosted on an AWS EC2 instance using Nginx.
+
+**Live Website:** http://3.110.127.196
+
+**Dashboard:** A responsive web dashboard demonstrating a multi-environment AWS infrastructure.
